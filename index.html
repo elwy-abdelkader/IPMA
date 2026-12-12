@@ -18,6 +18,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{const t=localStorage.getItem('ipma-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
 <style>
@@ -25,8 +26,12 @@ header{background:var(--acc);color:var(--accink)}
 header .in{max-width:1400px;margin:0 auto;padding:18px 20px 16px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
 header h1{font-size:clamp(24px,3.2vw,34px)}
 header p{margin:0;font-size:14px;opacity:.92;max-width:62ch}
+.theme{display:flex;border:1px solid currentColor;border-radius:8px;overflow:hidden}
+.theme button{background:transparent;color:inherit;border:0;padding:6px 12px;min-height:36px;font-size:13px;font-weight:500;cursor:pointer}
+.theme button[aria-pressed=true]{background:var(--accink);color:var(--acc)}
 </style>
-<header><div class="in"><h1>Intact Protein Mass Analyser</h1><p>m/z → neutral average mass. Charge-smoothed Richardson–Lucy, run entirely in your browser; your data never leaves this page.</p></div></header>
+<header><div class="in"><h1>Intact Protein Mass Analyser</h1><p>m/z → neutral average mass. Charge-smoothed Richardson–Lucy, run entirely in your browser; your data never leaves this page.</p>
+  <div class="theme" role="group" aria-label="Colour theme"><button type="button" data-t="auto" aria-pressed="true">Auto</button><button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div></div></header>
 
 <style>
 main{max-width:1400px;margin:0 auto;padding:16px 20px 40px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
@@ -167,7 +172,7 @@ tbody tr{cursor:pointer}
     <div class="ph"><h2>Spectrum (m/z)</h2>
       <div class="tools" data-plot="mz"><button class="btn" data-a="in">＋</button><button class="btn" data-a="out">－</button><button class="btn" data-a="reset">Reset</button><button class="btn" data-a="y2">Y×2</button><button class="btn" data-a="y5">Y÷2</button><button class="btn" data-a="svg">SVG</button><button class="btn" data-a="png">PNG</button><button class="btn" data-a="csv">CSV</button></div></div>
     <svg class="plot" id="mzPlot" aria-label="m/z spectrum"></svg>
-    <p class="hint">Drag to zoom · Shift-drag to pan · wheel to zoom · double-click to reset. Black is data, green is the model fit, ticks mark the selected peak's charge states.</p>
+    <p class="hint">Drag to zoom · Shift-drag to pan · wheel to zoom · double-click to reset. The filled trace is the data, green is the model fit, dashed ticks mark the selected peak's charge states.</p>
   </section>
 
   <section class="panel">
@@ -1479,6 +1484,14 @@ const KEEP = ['smooth', 'base', 'gstep', 'mMin', 'mMax', 'mStep', 'iters', 'zMin
 try { const s = JSON.parse(localStorage.getItem('deconv-inputs') || '{}'); for (const k of KEEP) if (s[k] != null) $(k).value = s[k]; } catch {}
 document.addEventListener('change', () => { try { const s = {}; for (const k of KEEP) s[k] = $(k).value; localStorage.setItem('deconv-inputs', JSON.stringify(s)); } catch {} });
 
+// ---------- theme switch (page only; exports always use the light/white palette) ----------
+function setTheme(t) {
+  if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  try { localStorage.setItem('ipma-theme', t); } catch {}
+  document.querySelectorAll('.theme button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+}
+{ let t = 'auto'; try { t = localStorage.getItem('ipma-theme') || 'auto'; } catch {} document.querySelectorAll('.theme button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t))); }
+document.querySelector('.theme').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (b) setTheme(b.dataset.t); });
 // ---------- theme changes ----------
 const redraw = () => { mzP.render(); massP.render(); ticP.render(); renderMap(); };
 const themeMO = new MutationObserver(redraw); themeMO.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
