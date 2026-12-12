@@ -1001,7 +1001,7 @@ class Plot {
     s += `</g><g font-family="${font}" font-size="${fs}" fill="${ink}">${lab}</g>`;
     const jx = d.jx || d.xlabel;
     s += `<text x="${m.l + pw / 2}" y="${h - (ex ? 14 : 8)}" text-anchor="middle" font-family="${font}" font-size="${fsT}" fill="${ink}">${jx === 'm/z' ? '<tspan font-style="italic">m/z</tspan>' : esc(jx)}</text>`;
-    s += `<text transform="translate(${ex ? 28 : 16} ${m.t + ph / 2}) rotate(-90)" text-anchor="middle" font-family="${font}" font-size="${fsT}" fill="${ink}">relative abundance</text>`;
+    s += `<text transform="translate(${ex ? 28 : 16} ${m.t + ph / 2}) rotate(-90)" text-anchor="middle" font-family="${font}" font-size="${fsT}" fill="${ink}">Relative abundance</text>`;
     if (ex) this.m = keep;
     return s;
   }
@@ -1160,7 +1160,7 @@ function drawMass(keep) {
     if (lm !== 'none') labels.push({ x: q.apex, y: q.height, t: isJournal() ? (lm === 'apex' ? q.apex : q.avg).toFixed(2) : fmt(lm === 'apex' ? q.apex : q.avg, 1), b: !isJournal() && i === st.sel, sub: $('modAnnot').checked && q.mod && !q.mod.isRef && q.mod.matches.length ? shortMod(q.mod) : '' });
   });
   const r = st.res;
-  massP.set({ series: [{ x: r.mass, y: st.S100, c: 'ink', w: 1.3 }], regions, labels, xmin: r.mass[0], xmax: r.mass[r.mass.length - 1], xlabel: 'Mass (Da)', jx: 'mass/Da', ylabel: 'Relative intensity (%)', xname: 'Mass', xdec: 1 }, keep);
+  massP.set({ series: [{ x: r.mass, y: st.S100, c: 'ink', w: 1.3 }], regions, labels, xmin: r.mass[0], xmax: r.mass[r.mass.length - 1], xlabel: 'Mass (Da)', jx: 'Mass/Da', ylabel: 'Relative intensity (%)', xname: 'Mass', xdec: 1 }, keep);
 }
 
 // ---------- data loading ----------
