@@ -3,7 +3,7 @@
 Browser tool that deconvolves ESI mass spectra of intact proteins from m/z to neutral **average** mass.
 Everything runs client-side; data never leave the browser.
 
-**Live:** https://elwy-abdelkader.github.io/intact-protein-mass-analyser/
+**Live:** https://elwy-abdelkader.github.io/ipma/
 
 - Opens Thermo `.raw` files directly (RAW format v64/v66, profile MS1) with an independent JavaScript decoder — no Thermo software or libraries. Also accepts text spectra (e.g. Qual Browser *Export > Clipboard (Exact Mass)*).
 - Select the elution window on the TIC; scans are averaged after per-scan frequency→m/z calibration.
